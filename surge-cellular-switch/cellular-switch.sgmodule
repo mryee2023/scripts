@@ -8,9 +8,9 @@
 DOMAIN-SUFFIX,ip-api.com,DIRECT
 
 [Script]
-cellular-switch = type=event,event-name=network-changed,script-path=https://raw.githubusercontent.com/mryee2023/scripts/main/cellular-switch.js,timeout=20
-cellular-switch-start = type=event,event-name=engine-started,script-path=https://raw.githubusercontent.com/mryee2023/scripts/main/cellular-switch.js,timeout=20
-cellular-switch-refresh = type=generic,script-path=https://raw.githubusercontent.com/mryee2023/scripts/main/cellular-switch.js,timeout=20
+cellular-switch = type=event,event-name=network-changed,script-path=https://raw.githubusercontent.com/mryee2023/scripts/main/surge-cellular-switch/cellular-switch.js,timeout=20
+cellular-switch-start = type=event,event-name=engine-started,script-path=https://raw.githubusercontent.com/mryee2023/scripts/main/surge-cellular-switch/cellular-switch.js,timeout=20
+cellular-switch-refresh = type=generic,script-path=https://raw.githubusercontent.com/mryee2023/scripts/main/surge-cellular-switch/cellular-switch.js,timeout=20
 
 
 [Panel]
