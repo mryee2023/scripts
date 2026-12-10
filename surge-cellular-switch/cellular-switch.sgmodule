@@ -1,17 +1,13 @@
 #!name=三地卡自动直连
-#!desc=蜂窝出口不在中国大陆时（三地卡）自动切直连，内地卡或 Wi-Fi 下恢复规则模式
+#!desc=蜂窝出口不在中国大陆时（三地卡）自动切直连，内地卡或 Wi-Fi 下恢复规则模式；附带面板显示当前网络
+#!category=Network
+#!author=mryee2023
 #!system=ios
-#!category=自动化
-
-[Rule]
-# 加白 API 必须直连，确保 API 看到的是本机真实出口 IP 而不是代理出口
-DOMAIN-SUFFIX,ip-api.com,DIRECT
 
 [Script]
-cellular-switch = type=event,event-name=network-changed,script-path=https://raw.githubusercontent.com/mryee2023/scripts/main/surge-cellular-switch/cellular-switch.js,timeout=20
+cellular-switch-event = type=event,event-name=network-changed,script-path=https://raw.githubusercontent.com/mryee2023/scripts/main/surge-cellular-switch/cellular-switch.js,timeout=20
 cellular-switch-start = type=event,event-name=engine-started,script-path=https://raw.githubusercontent.com/mryee2023/scripts/main/surge-cellular-switch/cellular-switch.js,timeout=20
-cellular-switch-refresh = type=generic,script-path=https://raw.githubusercontent.com/mryee2023/scripts/main/surge-cellular-switch/cellular-switch.js,timeout=20
-
+cellular-switch-panel = type=generic,script-path=https://raw.githubusercontent.com/mryee2023/scripts/main/surge-cellular-switch/cellular-switch.js,timeout=20
 
 [Panel]
-cellular = script-name=cellular-switch-refresh,title=三网流量切换,content=点击刷新,update-interval=300
+cellular-switch = script-name=cellular-switch-panel,title=当前网络,content=点击刷新,update-interval=600
